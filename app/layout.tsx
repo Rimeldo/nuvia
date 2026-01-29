@@ -10,9 +10,17 @@ export const metadata: Metadata = {
   title: 'Nuvia Agency - Premier OnlyFans Management',
   description: 'Premier OnlyFans management agency helping creators maximize their potential and build sustainable careers.',
   openGraph: {
-    
+    images: [
+      {
+        url: '/nuvia.png',
+        alt: 'Nuvia Agency',
+      },
+    ],
   },
- 
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/nuvia.png'],
+  },
 };
 
 export default function RootLayout({

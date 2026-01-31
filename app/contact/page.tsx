@@ -47,8 +47,8 @@ export default function Contact() {
     {
       icon: Mail,
       title: 'Email',
-      content: 'info@nuviaagency.com',
-      link: 'mailto:info@nuviaagency.com',
+      content: 'claraofm015@gmail.com',
+      link: 'mailto:claraofm015@gmail.com',
     },
     {
       icon: Phone,

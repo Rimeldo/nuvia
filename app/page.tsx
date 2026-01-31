@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import {
@@ -14,6 +15,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
 export default function Home() {
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
   const t = (key: string) => {
     const map: Record<string, string> = {
       'home.title': 'Elevate Your OnlyFans Career',
@@ -33,9 +36,42 @@ export default function Home() {
 
   const stats = [
     { value: '500+', label: 'Active Creators' },
-    { value: '$50M+', label: 'Revenue Generated' },
+    { value: '10 millions', label: 'Revenue Generated' },
     { value: '98%', label: 'Client Satisfaction' },
     { value: '24/7', label: 'Support Available' },
+  ];
+
+  const testimonials = [
+    {
+      name: 'Lola M.',
+      quote:
+        "Working with Nuvia transformed my career — more engagement, more earnings, and a team that truly understands creators.",
+      image: '/mod1.png',
+    },
+    {
+      name: 'Maya R.',
+      quote:
+        "Professional, discreet and incredibly effective. I was able to focus on creating while they handled everything else.",
+      image: '/mod2.png',
+    },
+    {
+      name: 'Sofia D.',
+      quote:
+        "The agency helped me triple my revenue in just a few months. The support is premium and caring.",
+      image: '/mod3.png',
+    },
+    {
+      name: 'Nina P.',
+      quote:
+        "Great team, real results. I recommend 100% — Nuvia knows how to showcase creators.",
+      image: '/mod4.png',
+    },
+    {
+      name: 'Eva L.',
+      quote:
+        "Flawless service and transparency. I feel supported and secure with their management.",
+      image: '/mod5.png',
+    },
   ];
 
   const features = [
@@ -81,6 +117,10 @@ export default function Home() {
     <main className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black">
       {/* HERO */}
       <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div
+          className="absolute inset-0 bg-center bg-cover bg-no-repeat"
+          style={{ backgroundImage: "url('/hero1.jpeg')" }}
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-amber-300/10 to-amber-300/10" />
 
         <div className="relative text-center max-w-7xl mx-auto px-4">
@@ -187,6 +227,82 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* REVENUE PROOF */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-white mb-4">OnlyFans Revenue Proof</h2>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">Real results from our creators' dashboards</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {['/dash%201.png', '/dash%202.png'].map((image, index) => (
+              <motion.div
+                key={image}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="rounded-lg overflow-hidden border border-gray-800 hover:border-amber-300/50 transition-colors"
+              >
+                <img
+                  src={image}
+                  alt={`Dashboard ${index + 1}`}
+                  onClick={() => setSelectedImage(image)}
+                  className="w-full h-auto object-cover cursor-pointer hover:scale-105 transition-transform duration-300"
+                />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="py-20 bg-black/40">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-white mb-4">What Our Models Say</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">Authentic testimonials from creators who have worked with us.</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {testimonials.map((t) => (
+              <div key={t.name} className="bg-gray-900/50 border border-gray-800 p-6 rounded-lg">
+                <div className="flex items-center gap-3 mb-4">
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    onClick={() => setSelectedImage(t.image)}
+                    className="w-12 h-12 rounded-full object-cover cursor-pointer hover:scale-110 transition-transform duration-200"
+                  />
+                  <div className="text-white font-semibold">{t.name}</div>
+                </div>
+                <div className="text-amber-300 text-2xl mb-3">★ ★ ★ ★ ★</div>
+                <p className="text-gray-200 italic">"{t.quote}"</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* IMAGE MODAL */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
+          onClick={() => setSelectedImage(null)}
+        >
+          <motion.img
+            src={selectedImage}
+            alt="Enlarged profile"
+            className="max-w-md max-h-[80vh] rounded-lg object-cover"
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.8, opacity: 0 }}
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </main>
   );
 }

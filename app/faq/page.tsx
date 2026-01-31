@@ -146,7 +146,7 @@ export default function FAQ() {
                 Contact Us
               </a>
               <a
-                href="mailto:info@nuviaagency.com"
+                href="mailto:claraofm015@gmail.com"
                 className="bg-gray-800 hover:bg-gray-700 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 inline-block border border-gray-700"
               >
                 Email Us

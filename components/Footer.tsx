@@ -21,8 +21,7 @@ export default function Footer() {
 
   const socialLinks = [
     { icon: Instagram, href: '#', label: 'Instagram' },
-    { icon: Twitter, href: '#', label: 'Twitter' },
-    { icon: Mail, href: 'mailto:info@nuviaagency.com', label: 'Email' },
+    { icon: Mail, href: 'mailto:claraofm015@gmail.com', label: 'Email' },
   ];
 
   return (

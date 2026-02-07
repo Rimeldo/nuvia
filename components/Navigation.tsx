@@ -39,9 +39,16 @@ export default function Navigation() {
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
+              whileHover={{ scale: 1.04 }}
               className="flex items-center space-x-3"
             >
-              <img src="/nuvia.png" alt="Nuvia" className="h-14 w-auto" />
+              <div className="h-14 w-14 rounded-full bg-gradient-to-br from-amber-200/30 via-black to-amber-400/30 p-[2px] shadow-lg shadow-amber-400/30">
+                <img
+                  src="/nuvia.png"
+                  alt="Nuvia"
+                  className="h-full w-full rounded-full object-cover bg-black"
+                />
+              </div>
             </motion.div>
           </Link>
 

@@ -10,6 +10,18 @@ import {
 import { Card } from '@/components/ui/card';
 
 export default function FAQ() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 },
+  };
   const faqs = [
     {
       question: 'What services does Nuvia Agency provide?',
@@ -81,20 +93,46 @@ export default function FAQ() {
   ];
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black">
+    <main className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(251,191,36,0.08),_transparent_58%)]" />
       <section className="pt-32 pb-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-16"
+            variants={containerVariants}
+            initial="hidden"
+            animate="show"
+            className="text-center mb-12"
           >
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
+            <motion.p
+              variants={itemVariants}
+              className="text-sm uppercase tracking-[0.3em] text-amber-300/70 mb-4"
+            >
+              Clear, calm, honest
+            </motion.p>
+            <motion.h1 variants={itemVariants} className="text-5xl md:text-6xl font-bold text-white mb-6">
               Frequently Asked <span className="text-amber-400">Questions</span>
-            </h1>
-            <p className="text-xl text-gray-300">
+            </motion.h1>
+            <motion.p variants={itemVariants} className="text-xl text-gray-300">
               Find answers to common questions about our services
-            </p>
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="flex flex-wrap gap-3 justify-center mb-10"
+          >
+            {categories.map((category) => (
+              <motion.div
+                key={category.name}
+                variants={itemVariants}
+                className="px-4 py-2 rounded-full border border-amber-300/20 text-amber-300/80 text-sm bg-black/40"
+              >
+                {category.name} • {category.count}
+              </motion.div>
+            ))}
           </motion.div>
 
           <motion.div
@@ -124,19 +162,20 @@ export default function FAQ() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
             viewport={{ once: true }}
-            className="text-center bg-gradient-to-r from-amber-300/10 to-amber-300/10 rounded-2xl p-12 backdrop-blur-sm border border-amber-300/20"
+            className="text-center bg-gradient-to-r from-amber-300/10 to-rose-300/10 rounded-2xl p-12 backdrop-blur-sm border border-amber-300/20"
           >
-            <h2 className="text-3xl font-bold text-white mb-4">
+            <motion.h2 variants={itemVariants} className="text-3xl font-bold text-white mb-4">
               Still have questions?
-            </h2>
-            <p className="text-gray-300 mb-8">
+            </motion.h2>
+            <motion.p variants={itemVariants} className="text-gray-300 mb-8">
               Our team is here to help. Get in touch and we will respond within 24
               hours.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            </motion.p>
+            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSdoBfdWZj-vu5tY2xKBNEQnUwD5A0PE7ampCI5L_h5_IW4RSw/viewform?usp=dialog"
                 target="_blank"
@@ -151,7 +190,7 @@ export default function FAQ() {
               >
                 Email Us
               </a>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>

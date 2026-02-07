@@ -7,10 +7,6 @@ import {
   MessageSquare,
   Camera,
   DollarSign,
-  Users,
-  Lock,
-  TrendingUp,
-  Calendar,
   Megaphone,
   PieChart,
   Shield,
@@ -20,6 +16,18 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function Services() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 },
+  };
   const services = [
     {
       icon: BarChart,
@@ -164,20 +172,34 @@ export default function Services() {
   ];
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black">
+    <main className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(251,191,36,0.08),_transparent_58%)]" />
+      <motion.div
+        className="pointer-events-none absolute -bottom-24 -left-16 h-80 w-80 rounded-full bg-amber-400/10 blur-3xl"
+        animate={{ x: [0, 30, -10], y: [0, -20, 10], scale: [1, 1.15, 1] }}
+        transition={{ duration: 18, ease: 'easeInOut', repeat: Infinity }}
+      />
       <section className="pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            variants={containerVariants}
+            initial="hidden"
+            animate="show"
             className="text-center mb-16"
           >
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
+            <motion.p
+              variants={itemVariants}
+              className="text-sm uppercase tracking-[0.3em] text-amber-300/70 mb-4"
+            >
+              Full-service, low-noise
+            </motion.p>
+            <motion.h1 variants={itemVariants} className="text-5xl md:text-6xl font-bold text-white mb-6">
               Our <span className="text-amber-400">Services</span>
-            </h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Comprehensive management solutions to help you succeed on OnlyFans
-            </p>
+            </motion.h1>
+            <motion.p variants={itemVariants} className="text-xl text-gray-300 max-w-3xl mx-auto">
+              We handle the business, you keep the spotlight. A calm, capable team
+              built around your goals.
+            </motion.p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
@@ -187,6 +209,7 @@ export default function Services() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                whileHover={{ y: -6 }}
                 transition={{ delay: index * 0.1 }}
               >
                 <Card className="bg-gray-900/50 border-gray-800 hover:border-amber-300/50 transition-all duration-300 h-full backdrop-blur-sm group">
@@ -202,10 +225,16 @@ export default function Services() {
                     <p className="text-gray-400 mb-4">{service.description}</p>
                     <ul className="space-y-2">
                       {service.features.map((feature) => (
-                        <li key={feature} className="flex items-start">
+                        <motion.li
+                          key={feature}
+                          initial={{ opacity: 0, x: -8 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          className="flex items-start"
+                        >
                           <div className="bg-amber-300/20 rounded-full w-1.5 h-1.5 mt-2 mr-2 flex-shrink-0"></div>
                           <span className="text-gray-300 text-sm">{feature}</span>
-                        </li>
+                        </motion.li>
                       ))}
                     </ul>
                   </CardContent>
@@ -215,18 +244,19 @@ export default function Services() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
             viewport={{ once: true }}
             className="mb-12"
           >
-            <h2 className="text-4xl font-bold text-white text-center mb-4">
+            <motion.h2 variants={itemVariants} className="text-4xl font-bold text-white text-center mb-4">
               Choose Your Package
-            </h2>
-            <p className="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
+            </motion.h2>
+            <motion.p variants={itemVariants} className="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
               Select the management package that best fits your needs. All packages
               are commission-based with no upfront fees.
-            </p>
+            </motion.p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
@@ -236,6 +266,7 @@ export default function Services() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                whileHover={{ y: -6 }}
                 transition={{ delay: index * 0.1 }}
               >
                 <Card
@@ -273,7 +304,12 @@ export default function Services() {
                         </li>
                       ))}
                     </ul>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdoBfdWZj-vu5tY2xKBNEQnUwD5A0PE7ampCI5L_h5_IW4RSw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" className="block mt-8">
+                    <a
+                      href="https://docs.google.com/forms/d/e/1FAIpQLSdoBfdWZj-vu5tY2xKBNEQnUwD5A0PE7ampCI5L_h5_IW4RSw/viewform?usp=dialog"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block mt-8"
+                    >
                       <Button
                         className={`w-full py-6 rounded-full font-semibold transition-all duration-300 ${
                           pkg.popular
@@ -291,23 +327,29 @@ export default function Services() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
             viewport={{ once: true }}
-            className="text-center bg-gradient-to-r from-amber-300/10 to-amber-300/10 rounded-2xl p-12 backdrop-blur-sm border border-amber-300/20"
+            className="text-center bg-gradient-to-r from-amber-300/10 to-rose-300/10 rounded-2xl p-12 backdrop-blur-sm border border-amber-300/20"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl font-bold text-white mb-4">
               Not sure which package is right for you?
-            </h2>
-            <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
-              Schedule a free consultation with our team to discuss your goals and
-              find the perfect management solution.
-            </p>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdoBfdWZj-vu5tY2xKBNEQnUwD5A0PE7ampCI5L_h5_IW4RSw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
-              <Button className="bg-amber-300 hover:bg-amber-400 text-black px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-amber-300/50 transition-all duration-300">
-                Schedule Free Consultation
-              </Button>
-            </a>
+            </motion.h2>
+            <motion.p variants={itemVariants} className="text-gray-300 mb-8">
+              Book a free strategy call and we will design a custom plan.
+            </motion.p>
+            <motion.div variants={itemVariants}>
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSdoBfdWZj-vu5tY2xKBNEQnUwD5A0PE7ampCI5L_h5_IW4RSw/viewform?usp=dialog"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button className="bg-amber-300 hover:bg-amber-400 text-black px-8 py-3 rounded-full font-semibold transition-all duration-300 shadow-lg hover:shadow-amber-300/50">
+                  Book a Call
+                </Button>
+              </a>
+            </motion.div>
           </motion.div>
         </div>
       </section>
